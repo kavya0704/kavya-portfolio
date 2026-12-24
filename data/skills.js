@@ -42,15 +42,25 @@ export const skillCategories = [
     ]
   },
   {
-    name: "Web & Deployment",
+    name: "Web & Frontend",
     iconName: "Globe",
-    description: "Modern frontend engineering, styling systems, and cloud hosting",
+    description: "Modern responsive interfaces, motion, and web architecture",
     skills: [
       { name: "Next.js", level: "Full-Stack Web" },
       { name: "React", level: "Component UI" },
       { name: "Tailwind CSS", level: "Design System" },
-      { name: "Git & GitHub", level: "Version Control" },
-      { name: "Vercel", level: "CI/CD & Hosting" }
+      { name: "Responsive UX", level: "Mobile-First" }
+    ]
+  },
+  {
+    name: "Tools & Deployment",
+    iconName: "Wrench",
+    description: "Version control, CI/CD workflows, and cloud hosting",
+    skills: [
+      { name: "Git", level: "Version Control" },
+      { name: "GitHub", level: "Collaboration" },
+      { name: "Vercel", level: "CI/CD & Hosting" },
+      { name: "Vite", level: "Build Tooling" }
     ]
   }
 ];

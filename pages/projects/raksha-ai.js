@@ -4,44 +4,17 @@ import {
   ArrowLeft, 
   ExternalLink, 
   FolderGit2, 
-  ShieldCheck, 
   Cpu, 
-  Database, 
-  Radio, 
   Eye, 
-  Workflow, 
-  CheckCircle2, 
-  Sparkles,
-  Layers,
-  Clock,
-  Terminal,
-  Server
 } from 'lucide-react';
-import Navbar from '../../components/layout/Navbar';
-import Footer from '../../components/layout/Footer';
-import SpotlightTracker from '../../components/ui/SpotlightTracker';
-import Toast from '../../components/ui/Toast';
-import CommandPalette from '../../components/ui/CommandPalette';
-import { useState } from 'react';
 import { projects } from '../../data/projects';
 import { profile } from '../../data/profile';
 
-export default function RakshaProjectPage({ toggleTheme, isDark }) {
-  const [isCommandOpen, setIsCommandOpen] = useState(false);
-  const [toast, setToast] = useState(null);
-
+export default function RakshaProjectPage() {
   const raksha = projects.find((p) => p.slug === 'raksha-ai');
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(profile.contact.email);
-    setToast({
-      type: 'success',
-      message: `Copied ${profile.contact.email} to clipboard!`
-    });
-  };
-
   return (
-    <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
+    <div className="min-h-screen bg-[#030305] text-[#f4f6ff]">
       <Head>
         <title>RAKSHA AI 2.0 — Intelligent Video Analytics | Kavya Shaw</title>
         <meta
@@ -51,28 +24,31 @@ export default function RakshaProjectPage({ toggleTheme, isDark }) {
         <meta property="og:title" content="RAKSHA AI 2.0 — Intelligent Video Analytics | Kavya Shaw" />
         <meta
           property="og:description"
-          content="Edge-first video analytics platform for border surveillance prototype (SIH26187). Local inference, CLAHE atmospheric de-fogging, animal false-positive suppression, and offline SQLite synchronization over MQTT."
+          content="Edge-first video analytics platform prototype (SIH26187). Local inference, CLAHE enhancement, object filtering, and offline SQLite synchronization over MQTT."
         />
         <meta property="og:type" content="article" />
       </Head>
 
-      <SpotlightTracker />
-      <Navbar
-        onOpenCommandPalette={() => setIsCommandOpen(true)}
-        toggleTheme={toggleTheme}
-        isDark={isDark}
-      />
+      <nav className="pf-nav" aria-label="Case study navigation">
+        <Link href="/#works">‹ Back to Works</Link>
+        <a href={raksha.liveUrl} target="_blank" rel="noreferrer" className="on">
+          Live Demo
+        </a>
+        <a href={raksha.githubUrl} target="_blank" rel="noreferrer">
+          GitHub
+        </a>
+      </nav>
 
       <main className="pt-28 pb-20">
         <div className="site-container max-w-4xl">
           {/* Back to Home Breadcrumb */}
           <div className="mb-8">
             <Link
-              href="/#work"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-white transition-colors"
+              href="/#works"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-[#3ee7ee] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back to Selected Work</span>
+              <span>Back to Portfolio Works</span>
             </Link>
           </div>
 
@@ -122,15 +98,16 @@ export default function RakshaProjectPage({ toggleTheme, isDark }) {
           </div>
 
           {/* Main Screenshot Showcase */}
-          <div className="my-12 rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-neutral-950">
+          <div className="my-12 rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-[#0d0f17]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={raksha.images.dashboard}
-              alt="RAKSHA AI 2.0 Command Center Dashboard"
+              alt="RAKSHA AI 2.0 Geospatial Monitoring Map"
               className="w-full h-auto object-cover"
             />
-            <div className="p-4 border-t border-white/10 bg-neutral-900/60 flex items-center justify-between text-xs text-neutral-400 font-mono">
-              <span>BSF Sentinel-AI Command Center Dashboard Matrix</span>
-              <span className="text-cyan-400">Zulu Mission Clock Active</span>
+            <div className="p-4 border-t border-white/10 bg-[#0d0f17] flex items-center justify-between text-xs text-neutral-400 font-mono">
+              <span>RAKSHA AI 2.0 — Operations Dashboard Prototype</span>
+              <span className="text-[#3ee7ee]">SIH26187</span>
             </div>
           </div>
 
@@ -203,26 +180,28 @@ export default function RakshaProjectPage({ toggleTheme, isDark }) {
                 </div>
               </div>
 
-              {/* Thermal & HUD Visuals */}
+              {/* Additional Interface Visuals */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-                <div className="rounded-2xl border border-white/10 overflow-hidden bg-neutral-950">
+                <div className="rounded-2xl border border-white/10 overflow-hidden bg-[#0d0f17]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={raksha.images.thermal}
-                    alt="Thermal Incursion Detection"
+                    alt="Virtual tripwire and sterile zone calibration view"
                     className="w-full h-auto object-cover"
                   />
                   <div className="p-3 text-[11px] font-mono text-neutral-400 border-t border-white/10">
-                    LWIR Thermal Incursion Tracking & Reticle HUD
+                    Virtual Tripwire &amp; Sterile Zone Calibration View
                   </div>
                 </div>
-                <div className="rounded-2xl border border-white/10 overflow-hidden bg-neutral-950">
+                <div className="rounded-2xl border border-white/10 overflow-hidden bg-[#0d0f17]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={raksha.images.hud}
-                    alt="Tactical Detection HUD"
+                    alt="Perimeter zone configuration panel"
                     className="w-full h-auto object-cover"
                   />
                   <div className="p-3 text-[11px] font-mono text-neutral-400 border-t border-white/10">
-                    Live Bounding Reticle & Sterile Zone Geometry
+                    Perimeter Zone &amp; Rule Configuration Panel
                   </div>
                 </div>
               </div>
@@ -306,8 +285,8 @@ export default function RakshaProjectPage({ toggleTheme, isDark }) {
           {/* Bottom Navigation */}
           <div className="pt-10 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
             <Link
-              href="/#work"
-              className="inline-flex items-center justify-center sm:justify-start gap-2 text-xs font-semibold text-neutral-300 hover:text-white transition-colors py-2 sm:py-0"
+              href="/#works"
+              className="inline-flex items-center justify-center sm:justify-start gap-2 text-xs font-semibold text-neutral-300 hover:text-[#3ee7ee] transition-colors py-2 sm:py-0"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Portfolio Home</span>
@@ -317,7 +296,8 @@ export default function RakshaProjectPage({ toggleTheme, isDark }) {
                 href={raksha.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="px-5 py-3 sm:py-2.5 rounded-full bg-white text-neutral-950 text-xs font-semibold hover:bg-neutral-200 transition-colors shadow-lg text-center"
+                className="pf-btn main"
+                style={{ margin: 0, fontSize: 13, padding: '8px 18px' }}
               >
                 Launch Prototype
               </a>
@@ -325,7 +305,8 @@ export default function RakshaProjectPage({ toggleTheme, isDark }) {
                 href={raksha.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-3 sm:py-2.5 rounded-full border border-white/15 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 text-xs font-medium transition-colors text-center"
+                className="pf-btn"
+                style={{ margin: 0, fontSize: 13, padding: '8px 18px' }}
               >
                 GitHub Code
               </a>
@@ -334,15 +315,9 @@ export default function RakshaProjectPage({ toggleTheme, isDark }) {
         </div>
       </main>
 
-      <Footer onCopyEmail={copyEmail} />
-      <Toast toast={toast} onClose={() => setToast(null)} />
-      <CommandPalette
-        isOpen={isCommandOpen}
-        onClose={() => setIsCommandOpen(false)}
-        onCopyEmail={copyEmail}
-        toggleTheme={toggleTheme}
-        isDark={isDark}
-      />
+      <footer className="pf-footer">
+        Designed &amp; built by {profile.name} · © {new Date().getFullYear()}
+      </footer>
     </div>
   );
 }

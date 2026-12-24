@@ -4,7 +4,7 @@ import { ArrowLeft, Home, Compass } from 'lucide-react';
 
 export default function Custom404() {
   return (
-    <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-6 text-center">
+    <div className="min-h-screen bg-[#030305] text-[#f4f6ff] flex items-center justify-center p-6 text-center">
       <Head>
         <title>404 — Page Not Found | Kavya Shaw</title>
         <meta name="robots" content="noindex, follow" />

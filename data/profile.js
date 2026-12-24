@@ -14,6 +14,12 @@ export const profile = {
     "I'm Kavya, a Computer Science student specializing in Artificial Intelligence & Machine Learning. I enjoy building complete software systems rather than isolated demos—from computer-vision pipelines and Python APIs to real-time communication layers and polished web interfaces.",
     "My projects include AI video analytics, computer vision, full-stack platforms and practical web products. I'm currently continuing to strengthen my AI/ML and software-engineering skills while exploring internship and freelance opportunities."
   ],
+  aboutPhotos: [
+    { src: "/about/photo-1.jpg", alt: "Kavya Shaw smiling outdoors in a white shirt" },
+    { src: "/about/photo-2.jpg", alt: "Kavya Shaw in traditional attire under a clear sky" },
+    { src: "/about/photo-3.jpg", alt: "Kavya Shaw outdoor portrait" },
+    { src: "/about/photo-4.jpg", alt: "Kavya Shaw wearing headphones" }
+  ],
   availability: {
     status: "Available for freelance projects & internships",
     openFor: ["Freelance Web Development", "AI/ML Internships", "Software Engineering Roles", "Technical Collaborations"]
@@ -31,27 +37,24 @@ export const profile = {
     resumeUrl: "/resume/Kavya_Shaw_Resume.pdf",
     phoneConfigurable: false // Phone kept private by default as instructed
   },
+  internships: [
+    {
+      role: "Software Development Intern",
+      company: "Solvrex Private Limited",
+      location: "Jamshedpur, Jharkhand",
+      period: "Dec 2026 – Feb 2027 (Current)",
+      badge: "Internship",
+      description:
+        "Selected for Solvrex's FY2026 Internship Program — a structured, performance-based software development opportunity focused on practical engineering skills and real-world projects."
+    }
+  ],
   education: [
     {
       institution: "Supreme Knowledge Foundation Group of Institutions",
-      degree: "B.Tech in Computer Science & Engineering — Artificial Intelligence & Machine Learning",
+      degree: "B.Tech Computer Science",
       period: "3rd Year (Expected 2027)",
       badge: "In Progress",
       description: "Focusing on AI/ML foundations, algorithm design, computer vision, Python software architecture, and distributed systems."
-    },
-    {
-      institution: "Techno India Group Public School",
-      degree: "Higher Secondary (Class XII) — Science Stream",
-      period: "Completed",
-      badge: "Science",
-      description: "Completed higher secondary curriculum with emphasis on Physics, Chemistry, and Mathematics."
-    },
-    {
-      institution: "Dunlop English Medium School",
-      degree: "Secondary (Class X)",
-      period: "Completed",
-      badge: "Secondary",
-      description: "Fundamental schooling and academic foundation."
     }
   ],
   certifications: [
@@ -80,7 +83,7 @@ export const profile = {
   ],
   stats: [
     { label: "Based in", value: "Kolkata, India", detail: "Open to remote worldwide" },
-    { label: "Education", value: "B.Tech CSE (AI/ML)", detail: "Expected graduation 2027" },
+    { label: "Education", value: "B.Tech Computer Science", detail: "Expected graduation 2027" },
     { label: "Core Focus", value: "AI + Web Engineering", detail: "Models, APIs & interfaces" },
     { label: "Hackathons", value: "SIH & JIS Tech", detail: "Prototyped under pressure" }
   ]

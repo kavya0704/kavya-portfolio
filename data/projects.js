@@ -25,6 +25,7 @@ export const projects = [
     featured: true,
     isFlagship: true,
     priority: 1,
+    color: "#4b32d6",
     technologies: [
       "Python",
       "YOLOv8",
@@ -76,7 +77,31 @@ export const projects = [
       thermal: "/projects/raksha-ai/thermal.png",
       hud: "/projects/raksha-ai/hud.png",
       emblem: "/projects/raksha-ai/emblem.png"
-    }
+    },
+    gallery: [
+      {
+        src: "/projects/raksha-ai/dashboard.png",
+        alt: "RAKSHA AI 2.0 operations dashboard prototype with GIS map, camera matrix, and incident stream",
+        label: "Operations Dashboard & Incident Stream"
+      },
+      {
+        src: "/projects/raksha-ai/hud.png",
+        alt: "RAKSHA AI 2.0 perimeter zone configuration panel",
+        label: "Perimeter Zone Configuration"
+      },
+      {
+        src: "/projects/raksha-ai/thermal.png",
+        alt: "RAKSHA AI 2.0 virtual tripwire and sterile zone calibration interface",
+        label: "Tripwire Calibration Logic"
+      },
+      {
+        tag: "Architecture",
+        title: "Offline Store-and-Forward",
+        subtitle: "Encrypted SQLite buffer + MQTT sync worker ensures queued alerts reach FastAPI & React after reconnects.",
+        meta: "SQLite · MQTT · WebSockets",
+        icon: "radio"
+      }
+    ]
   },
   {
     id: "career-ai",
@@ -98,6 +123,7 @@ export const projects = [
     featured: true,
     isFlagship: false,
     priority: 2,
+    color: "#119c80",
     technologies: [
       "Next.js",
       "Python",
@@ -127,7 +153,35 @@ export const projects = [
     ],
     images: {
       preview: "/projects/career-ai/preview.png"
-    }
+    },
+    gallery: [
+      {
+        tag: "Platform Overview",
+        title: "CareerAI Copilot",
+        subtitle: "Unified job discovery, compatibility scoring, and outreach workflows in a modern Next.js web app.",
+        meta: "Next.js · FastAPI · Tailwind"
+      },
+      {
+        tag: "Data Pipeline",
+        title: "Parallel Listing Scraper",
+        subtitle: "Python FastAPI backend collects and normalizes job listings for rapid filtering and comparison.",
+        meta: "Python · Web Scraping · REST",
+        icon: "cpu"
+      },
+      {
+        tag: "Matching Engine",
+        title: "Compatibility Gap Analysis",
+        subtitle: "Scores target roles against candidate skills using algorithmic similarity matching.",
+        meta: "Python · NLP Keywords",
+        icon: "cpu"
+      },
+      {
+        tag: "Workflow",
+        title: "Outreach Automation",
+        subtitle: "Drafts tailored cold outreach emails prepared for dispatch via configured SMTP services.",
+        meta: "SMTP · Templates · Vercel"
+      }
+    ]
   },
   {
     id: "drowsiguard",
@@ -149,6 +203,7 @@ export const projects = [
     featured: true,
     isFlagship: false,
     priority: 3,
+    color: "#2b63e3",
     technologies: [
       "Python",
       "OpenCV",
@@ -178,6 +233,35 @@ export const projects = [
     ],
     images: {
       preview: "/projects/drowsiguard/preview.png"
-    }
+    },
+    gallery: [
+      {
+        tag: "Computer Vision",
+        title: "DrowsiGuard Pro",
+        subtitle: "Real-time driver drowsiness detection using a smartphone camera and local laptop processing.",
+        meta: "Python · OpenCV · Flask",
+        icon: "cpu"
+      },
+      {
+        tag: "Facial Analysis",
+        title: "468 Face Mesh Landmarks",
+        subtitle: "Extracts eye, eyelid, and mouth contours locally via MediaPipe Face Mesh with no IR sensors.",
+        meta: "MediaPipe · Face Mesh",
+        icon: "cpu"
+      },
+      {
+        tag: "Fatigue Metrics",
+        title: "EAR & MAR Monitoring",
+        subtitle: "Tracks prolonged eye closure and yawning continuously to trigger instant visual/audio alerts.",
+        meta: "EAR · MAR · Real-Time Video"
+      },
+      {
+        tag: "Privacy First",
+        title: "Zero Cloud Storage",
+        subtitle: "Frames are analyzed on-device and discarded immediately—no video recording or uploads.",
+        meta: "Local Edge · MJPEG Stream",
+        icon: "radio"
+      }
+    ]
   }
 ];
