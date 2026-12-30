@@ -1,323 +1,303 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import { 
-  ArrowLeft, 
-  ExternalLink, 
-  FolderGit2, 
-  Cpu, 
-  Eye, 
-} from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Cpu, Eye } from 'lucide-react';
+import Navigation from '../../components/Navigation';
+import Footer from '../../components/Footer';
+import { GithubIcon } from '../../components/ui/SocialIcons';
 import { projects } from '../../data/projects';
-import { profile } from '../../data/profile';
+import { portfolioData } from '../../data/portfolio';
 
 export default function RakshaProjectPage() {
   const raksha = projects.find((p) => p.slug === 'raksha-ai');
+  const { profile } = portfolioData;
 
   return (
-    <div className="min-h-screen bg-[#030305] text-[#f4f6ff]">
+    <div className="min-h-screen bg-obsidian text-ink flex flex-col">
       <Head>
-        <title>RAKSHA AI 2.0 — Intelligent Video Analytics | Kavya Shaw</title>
+        <title>RAKSHA AI 2.0 — Case Study | {profile.name}</title>
         <meta
           name="description"
-          content="RAKSHA AI 2.0 is an edge-first intelligent video analytics prototype by Kavya Shaw combining YOLOv8 computer vision, OpenCV, FastAPI, MQTT, WebSockets and a React monitoring dashboard."
+          content="RAKSHA AI 2.0 is an edge-first intelligent video analytics prototype by Kavya Shaw combining YOLOv8, OpenCV, FastAPI, MQTT, WebSockets, and a React monitoring dashboard."
         />
-        <meta property="og:title" content="RAKSHA AI 2.0 — Intelligent Video Analytics | Kavya Shaw" />
+        <meta
+          property="og:title"
+          content={`RAKSHA AI 2.0 — Case Study | ${profile.name}`}
+        />
         <meta
           property="og:description"
           content="Edge-first video analytics platform prototype (SIH26187). Local inference, CLAHE enhancement, object filtering, and offline SQLite synchronization over MQTT."
         />
         <meta property="og:type" content="article" />
+        <meta
+          property="og:image"
+          content={`${profile.siteUrl}/projects/raksha-ai/dashboard.png`}
+        />
       </Head>
 
-      <nav className="pf-nav" aria-label="Case study navigation">
-        <Link href="/#works">‹ Back to Works</Link>
-        <a href={raksha.liveUrl} target="_blank" rel="noreferrer" className="on">
-          Live Demo
-        </a>
-        <a href={raksha.githubUrl} target="_blank" rel="noreferrer">
-          GitHub
-        </a>
-      </nav>
+      <Navigation isHome={false} />
 
-      <main className="pt-28 pb-20">
-        <div className="site-container max-w-4xl">
-          {/* Back to Home Breadcrumb */}
-          <div className="mb-8">
-            <Link
-              href="/#works"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-neutral-400 hover:text-[#3ee7ee] transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to Portfolio Works</span>
-            </Link>
-          </div>
+      <main id="main-content" className="flex-1 pt-28 pb-24">
+        <div className="editorial-container max-w-4xl">
+          {/* Back Link */}
+          <Link
+            href="/#projects"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted hover:text-ink transition-colors mb-10"
+          >
+            <ArrowLeft className="w-4 h-4 text-crimson-text" aria-hidden="true" />
+            <span>Back to Projects</span>
+          </Link>
 
-          {/* Header Title & Badges */}
-          <div className="space-y-4 pb-8 border-b border-white/10">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full border border-cyan-400/30 bg-cyan-950/40 text-cyan-300 font-mono text-[11px] uppercase tracking-wider">
+          {/* Header */}
+          <header className="space-y-5 pb-10 border-b border-white/10">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="px-3 py-1 border border-crimson/70 bg-crimson/15 font-mono text-[11px] uppercase tracking-[0.14em] text-ink">
                 SIH26187 · Ministry of Home Affairs
               </span>
-              <span className="px-3 py-1 rounded-full border border-white/10 bg-neutral-900 text-neutral-400 font-mono text-[11px] uppercase tracking-wider">
+              <span className="px-3 py-1 border border-white/15 bg-[#121214] font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
                 Edge-First Prototype
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl font-normal tracking-tight text-white leading-tight">
+            <h1 className="font-display text-4xl sm:text-6xl font-bold uppercase tracking-[-0.03em] leading-[0.96] text-ink">
               RAKSHA AI 2.0
-              <span className="block text-2xl sm:text-3xl text-neutral-500 font-light mt-1">
-                रक्षा AI — Intelligent Video Analytics Platform
+              <span className="text-crimson-bright" aria-hidden="true">
+                .
               </span>
             </h1>
-
-            <p className="text-base sm:text-lg text-neutral-400 leading-relaxed max-w-3xl">
-              An edge-first video analytics architecture engineered to upgrade existing CCTV infrastructure with localized YOLOv8 computer vision, CLAHE atmospheric de-fogging, animal false-positive suppression, resilient offline SQLite synchronization, and a real-time command dashboard.
+            <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.12em] text-crimson-text">
+              रक्षा AI — AI-Based Video Analytics Platform for Border Surveillance
             </p>
 
-            {/* Action Bar */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-3">
+            <p className="text-base sm:text-lg text-muted leading-relaxed max-w-3xl">
+              {raksha.description}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={raksha.liveUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="btn-magnetic inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-full bg-white text-neutral-950 text-xs sm:text-sm font-semibold hover:bg-neutral-200 transition-all shadow-xl text-center w-full sm:w-auto"
+                rel="noopener noreferrer"
+                className="btn-primary"
               >
                 <span>Launch Live Prototype</span>
-                <ExternalLink className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
               <a
                 href={raksha.githubUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="btn-magnetic inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:py-3 rounded-full border border-white/15 bg-neutral-900 hover:bg-neutral-800 text-neutral-200 text-xs sm:text-sm font-medium transition-all text-center w-full sm:w-auto"
+                rel="noopener noreferrer"
+                className="btn-secondary"
               >
-                <FolderGit2 className="w-4 h-4 text-neutral-400" />
+                <GithubIcon className="w-4 h-4" />
                 <span>View GitHub Source</span>
               </a>
             </div>
-          </div>
+          </header>
 
-          {/* Main Screenshot Showcase */}
-          <div className="my-12 rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-[#0d0f17]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+          {/* Main Dashboard Screenshot */}
+          <figure className="my-12 border border-white/15 bg-[#121214] overflow-hidden">
             <img
               src={raksha.images.dashboard}
-              alt="RAKSHA AI 2.0 Geospatial Monitoring Map"
+              alt="RAKSHA AI 2.0 operations dashboard prototype with GIS map, camera matrix, and incident stream"
               className="w-full h-auto object-cover"
             />
-            <div className="p-4 border-t border-white/10 bg-[#0d0f17] flex items-center justify-between text-xs text-neutral-400 font-mono">
-              <span>RAKSHA AI 2.0 — Operations Dashboard Prototype</span>
-              <span className="text-[#3ee7ee]">SIH26187</span>
-            </div>
-          </div>
+            <figcaption className="px-4 py-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted">
+              <span>Operations Dashboard Prototype</span>
+              <span className="text-crimson-text">SIH26187</span>
+            </figcaption>
+          </figure>
 
-          {/* Case Study Detailed Breakdown */}
-          <div className="space-y-16 text-neutral-300 leading-relaxed">
-            {/* 01 / Operational Challenge */}
+          {/* Detailed Sections */}
+          <div className="space-y-16 text-muted leading-relaxed">
             <section className="space-y-4">
-              <div className="text-[11px] font-mono uppercase tracking-widest text-cyan-400">
-                01 / The Operational Challenge
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-white">
-                Passive Monitoring & Frontier Link Constraints
-              </h2>
-              <p className="text-sm sm:text-base text-neutral-400">
-                India shares over 15,000 km of international borders spanning dense mountain passes, riverine marshlands, and arid desert terrain. While thousands of CCTV cameras exist under modernization initiatives, they operate primarily as passive recorders.
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-crimson-text">
+                01 / Operational Challenge
               </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
+                Passive Monitoring &amp; Frontier Link Constraints
+              </h2>
+              <p className="text-sm sm:text-base">{raksha.problem}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-5 rounded-2xl border border-white/10 bg-neutral-900/40">
-                  <div className="text-xs font-mono text-rose-400 uppercase mb-2">Traditional Vulnerability</div>
-                  <ul className="space-y-2 text-xs text-neutral-400">
-                    <li>• Sentry fatigue causes visual detection lapses after long shifts.</li>
-                    <li>• Harmless wildlife (cattle, camels, dogs) triggers constant false sirens.</li>
-                    <li>• Remote communication cuts cause alerts to fail silently in the cloud.</li>
+                <div className="p-5 border border-white/10 bg-[#121214] space-y-2">
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-crimson-text">
+                    Existing Limitation
+                  </p>
+                  <ul className="space-y-1.5 text-sm text-muted">
+                    <li>• Sentry fatigue reduces vigilance during long shifts.</li>
+                    <li>• Harmless wildlife triggers frequent false alarms.</li>
+                    <li>• Network outages can silently drop cloud alerts.</li>
                   </ul>
                 </div>
-                <div className="p-5 rounded-2xl border border-white/10 bg-neutral-900/40">
-                  <div className="text-xs font-mono text-cyan-400 uppercase mb-2">RAKSHA AI 2.0 Solution</div>
-                  <ul className="space-y-2 text-xs text-neutral-400">
-                    <li>• Edge-first YOLOv8 autonomous object inference near the camera feed.</li>
-                    <li>• Non-alerting safe tags for verified harmless animal grazing.</li>
-                    <li>• Local SQLite store-and-forward buffers all incidents during link drops.</li>
+                <div className="p-5 border border-crimson/45 bg-[#121214] space-y-2">
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink">
+                    RAKSHA AI 2.0 Approach
+                  </p>
+                  <ul className="space-y-1.5 text-sm text-muted">
+                    <li>• Edge-first YOLOv8 inference near the camera feed.</li>
+                    <li>• Non-alerting safe tags for harmless border wildlife.</li>
+                    <li>• Local SQLite store-and-forward buffers every alert.</li>
                   </ul>
                 </div>
               </div>
             </section>
 
-            {/* 02 / Computer Vision & Image Enhancement */}
             <section className="space-y-4">
-              <div className="text-[11px] font-mono uppercase tracking-widest text-cyan-400">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-crimson-text">
                 02 / Computer Vision Pipeline
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-white">
-                Atmospheric De-Noising & Sub-second Detection
-              </h2>
-              <p className="text-sm sm:text-base text-neutral-400">
-                High-altitude border posts regularly face dense fog, dust storms, and low-light conditions. RAKSHA AI 2.0 incorporates a specialized image enhancement pre-processing pipeline:
               </p>
-              <div className="p-6 rounded-2xl border border-white/10 bg-neutral-900/50 space-y-4">
-                <div className="flex items-start gap-3">
-                  <span className="p-2 rounded-xl bg-cyan-950/50 border border-cyan-500/20 text-cyan-400 shrink-0">
-                    <Eye className="w-5 h-5" />
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
+                Atmospheric De-Noising &amp; Object Tracking
+              </h2>
+              <div className="border border-white/10 bg-[#121214] p-6 space-y-5">
+                <div className="flex items-start gap-4">
+                  <span className="p-2.5 border border-crimson/50 bg-crimson/10 text-crimson-text shrink-0">
+                    <Eye className="w-5 h-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="text-sm font-semibold text-white">CLAHE in LAB Color Space</h3>
-                    <p className="text-xs text-neutral-400 mt-1">
-                      Contrast-Limited Adaptive Histogram Equalization operates on the luminance channel (L) while preserving chromaticity (A, B). This reveals camouflaged movement in heavy fog without washing out scene colors.
+                    <h3 className="font-display text-base font-semibold text-ink">
+                      CLAHE in LAB Color Space
+                    </h3>
+                    <p className="text-sm text-muted mt-1">
+                      Contrast-Limited Adaptive Histogram Equalization enhances luminance (L) while preserving color channels (A, B), improving visibility in fog, haze, and dust conditions.
                     </p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
-                  <span className="p-2 rounded-xl bg-emerald-950/50 border border-emerald-500/20 text-emerald-400 shrink-0">
-                    <Cpu className="w-5 h-5" />
+                <div className="flex items-start gap-4 pt-5 border-t border-white/10">
+                  <span className="p-2.5 border border-crimson/50 bg-crimson/10 text-crimson-text shrink-0">
+                    <Cpu className="w-5 h-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="text-sm font-semibold text-white">YOLOv8 & Centroid Tracking</h3>
-                    <p className="text-xs text-neutral-400 mt-1">
-                      Ultralytics YOLOv8 nano models run frame-by-frame inference. Centroid trackers assign persistent IDs to detected entities, tracking entry angle, velocity vectors, and virtual tripwire crossings.
+                    <h3 className="font-display text-base font-semibold text-ink">
+                      YOLOv8 &amp; Centroid Tracking
+                    </h3>
+                    <p className="text-sm text-muted mt-1">
+                      Ultralytics YOLOv8 detects humans, vehicles, and wildlife per frame. Centroid tracking maintains identity across frames to check directional crossings against virtual tripwires.
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Additional Interface Visuals */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-                <div className="rounded-2xl border border-white/10 overflow-hidden bg-[#0d0f17]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={raksha.images.thermal}
-                    alt="Virtual tripwire and sterile zone calibration view"
-                    className="w-full h-auto object-cover"
-                  />
-                  <div className="p-3 text-[11px] font-mono text-neutral-400 border-t border-white/10">
-                    Virtual Tripwire &amp; Sterile Zone Calibration View
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <figure className="border border-white/10 bg-[#121214] overflow-hidden flex flex-col">
+                  <div className="aspect-[16/10] w-full bg-[#080808] overflow-hidden">
+                    <img
+                      src={raksha.images.thermal}
+                      alt="Virtual tripwire and sterile zone calibration view"
+                      loading="lazy"
+                      className="w-full h-full object-cover object-left-top"
+                    />
                   </div>
-                </div>
-                <div className="rounded-2xl border border-white/10 overflow-hidden bg-[#0d0f17]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={raksha.images.hud}
-                    alt="Perimeter zone configuration panel"
-                    className="w-full h-auto object-cover"
-                  />
-                  <div className="p-3 text-[11px] font-mono text-neutral-400 border-t border-white/10">
-                    Perimeter Zone &amp; Rule Configuration Panel
+                  <figcaption className="px-3.5 py-2.5 border-t border-white/10 font-mono text-[11px] text-dim">
+                    Virtual Tripwire &amp; Sterile Zone Calibration
+                  </figcaption>
+                </figure>
+                <figure className="border border-white/10 bg-[#121214] overflow-hidden flex flex-col">
+                  <div className="aspect-[16/10] w-full bg-[#080808] overflow-hidden">
+                    <img
+                      src={raksha.images.hud}
+                      alt="Perimeter zone configuration panel"
+                      loading="lazy"
+                      className="w-full h-full object-cover object-left-top"
+                    />
                   </div>
-                </div>
+                  <figcaption className="px-3.5 py-2.5 border-t border-white/10 font-mono text-[11px] text-dim">
+                    Perimeter Zone &amp; Rule Configuration
+                  </figcaption>
+                </figure>
               </div>
             </section>
 
-            {/* 03 / Offline Store-and-Forward */}
             <section className="space-y-4">
-              <div className="text-[11px] font-mono uppercase tracking-widest text-emerald-400">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-crimson-text">
                 03 / Resilient Networking
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-white">
-                Offline-First SQLite Buffer & MQTT Sync
-              </h2>
-              <p className="text-sm sm:text-base text-neutral-400">
-                Cloud-dependent security systems fail when cables are cut or weather disables satellite uplinks. RAKSHA AI 2.0 adopts an offline-first architecture:
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                <div className="p-5 rounded-2xl border border-white/10 bg-neutral-900/40">
-                  <div className="text-xs font-mono text-neutral-500 mb-1">01 / LOCAL BUFFER</div>
-                  <h4 className="text-sm font-semibold text-white mb-2">Encrypted SQLite</h4>
-                  <p className="text-xs text-neutral-400">
-                    Every incident timestamp, coordinate boundary, snapshot, and classification is committed locally to disk first.
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
+                Offline-First SQLite Buffer &amp; MQTT Sync
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="p-5 border border-white/10 bg-[#121214]">
+                  <p className="font-mono text-[11px] text-crimson-text mb-1">01 / LOCAL</p>
+                  <h3 className="font-display text-base font-semibold text-ink mb-2">
+                    Encrypted SQLite
+                  </h3>
+                  <p className="text-sm text-muted">
+                    Every incident timestamp, zone, snapshot, and label is committed locally first.
                   </p>
                 </div>
-                <div className="p-5 rounded-2xl border border-white/10 bg-neutral-900/40">
-                  <div className="text-xs font-mono text-neutral-500 mb-1">02 / MESSAGE BROKER</div>
-                  <h4 className="text-sm font-semibold text-white mb-2">MQTT Transport</h4>
-                  <p className="text-xs text-neutral-400">
-                    Lightweight MQTT pub/sub transmission queues and guarantees packet delivery even over low-bandwidth tactical radio links.
+                <div className="p-5 border border-white/10 bg-[#121214]">
+                  <p className="font-mono text-[11px] text-crimson-text mb-1">02 / BROKER</p>
+                  <h3 className="font-display text-base font-semibold text-ink mb-2">
+                    MQTT Transport
+                  </h3>
+                  <p className="text-sm text-muted">
+                    Lightweight pub/sub queues and syncs alerts automatically when links recover.
                   </p>
                 </div>
-                <div className="p-5 rounded-2xl border border-white/10 bg-neutral-900/40">
-                  <div className="text-xs font-mono text-neutral-500 mb-1">03 / REAL-TIME PUSH</div>
-                  <h4 className="text-sm font-semibold text-white mb-2">FastAPI WebSockets</h4>
-                  <p className="text-xs text-neutral-400">
-                    The centralized monitoring backend ingests synced incidents and broadcasts updates directly into active browser sessions.
+                <div className="p-5 border border-white/10 bg-[#121214]">
+                  <p className="font-mono text-[11px] text-crimson-text mb-1">03 / LIVE UI</p>
+                  <h3 className="font-display text-base font-semibold text-ink mb-2">
+                    FastAPI WebSockets
+                  </h3>
+                  <p className="text-sm text-muted">
+                    Broadcasts synced incidents directly into active React monitoring dashboards.
                   </p>
                 </div>
               </div>
             </section>
 
-            {/* 04 / Technical Stack */}
             <section className="space-y-4">
-              <div className="text-[11px] font-mono uppercase tracking-widest text-violet-400">
-                04 / Technical Architecture
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-white">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-crimson-text">
+                04 / Architecture Stack
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
                 Technologies Employed
               </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                {raksha.technologies.map((t) => (
-                  <div
-                    key={t}
-                    className="p-4 rounded-xl border border-white/10 bg-neutral-900/60 text-center"
+              <ul className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {raksha.technologies.map((tech) => (
+                  <li
+                    key={tech}
+                    className="p-3.5 border border-white/10 bg-[#121214] text-center font-mono text-xs text-ink"
                   >
-                    <span className="text-sm font-mono font-medium text-white">{t}</span>
-                  </div>
+                    {tech}
+                  </li>
                 ))}
-              </div>
-            </section>
-
-            {/* 05 / Engineering Reflections */}
-            <section className="space-y-4 pb-8">
-              <div className="text-[11px] font-mono uppercase tracking-widest text-amber-400">
-                05 / Key Takeaways
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-white">
-                What Building RAKSHA AI 2.0 Taught Me
-              </h2>
-              <div className="space-y-3 text-sm text-neutral-400">
-                <p>
-                  <strong>System Design over Isolated Models:</strong> Training or downloading a machine learning model is only 20% of an operational system. Building the edge capture, atmospheric image pre-processing, persistent tracking, local database queuing, and responsive operations dashboard demanded genuine full-stack architecture.
-                </p>
-                <p>
-                  <strong>Designing for Unreliable Conditions:</strong> Developing for frontier outposts forced me to think through connectivity loss, graceful store-and-forward synchronization, and low false-alarm thresholds to preserve human focus.
-                </p>
-              </div>
+              </ul>
             </section>
           </div>
 
-          {/* Bottom Navigation */}
-          <div className="pt-10 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <div className="mt-16 pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
             <Link
-              href="/#works"
-              className="inline-flex items-center justify-center sm:justify-start gap-2 text-xs font-semibold text-neutral-300 hover:text-[#3ee7ee] transition-colors py-2 sm:py-0"
+              href="/#projects"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted hover:text-ink transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to Portfolio Home</span>
+              <ArrowLeft className="w-4 h-4 text-crimson-text" aria-hidden="true" />
+              <span>Back to Portfolio</span>
             </Link>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+            <div className="flex flex-wrap gap-3">
               <a
                 href={raksha.liveUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="pf-btn main"
-                style={{ margin: 0, fontSize: 13, padding: '8px 18px' }}
+                rel="noopener noreferrer"
+                className="btn-primary text-xs px-4 py-2.5"
               >
-                Launch Prototype
+                <span>Live Demo</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
               <a
                 href={raksha.githubUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="pf-btn"
-                style={{ margin: 0, fontSize: 13, padding: '8px 18px' }}
+                rel="noopener noreferrer"
+                className="btn-secondary text-xs px-4 py-2.5"
               >
-                GitHub Code
+                <GithubIcon className="w-3.5 h-3.5" />
+                <span>GitHub</span>
               </a>
             </div>
           </div>
         </div>
       </main>
 
-      <footer className="pf-footer">
-        Designed &amp; built by {profile.name} · © {new Date().getFullYear()}
-      </footer>
+      <Footer />
     </div>
   );
 }
